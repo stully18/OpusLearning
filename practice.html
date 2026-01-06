@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Exercises - Opus Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-[1600px] mx-auto px-12">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.location.href='index.html'">
+                    <svg class="w-10 h-10 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                    <span class="text-2xl font-bold text-gray-800">Opus Learning</span>
+                </div>
+                <div class="flex items-center space-x-10">
+                    <a href="courses.html" class="text-gray-700 hover:text-purple-600 transition font-medium text-lg">Courses</a>
+                    <a href="practice.html" class="text-purple-600 hover:text-purple-700 transition font-medium text-lg">Practice</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-purple-600 transition font-medium text-lg">Dashboard</a>
+                    <a href="index.html#about" class="text-gray-700 hover:text-purple-600 transition font-medium text-lg">About</a>
+                    <div class="flex items-center space-x-4 ml-8">
+                        <button class="text-purple-600 font-semibold hover:text-purple-700 transition text-lg">Sign In</button>
+                        <button class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition font-semibold text-lg shadow-lg">Get Started Free</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Practice Page Content -->
+    <section class="max-w-[1600px] mx-auto px-12 py-12 fade-in">
+        <h1 class="text-5xl font-bold text-gray-900 mb-4">Practice Exercises</h1>
+        <p class="text-xl text-gray-600 mb-12">Test your knowledge with interactive exercises</p>
+        
+        <div class="grid grid-cols-2 gap-8">
+            <!-- Interval Recognition -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Interval Recognition</h3>
+                <p class="text-gray-600 mb-6">Identify the interval between two notes</p>
+                
+                <div class="bg-gray-100 rounded-xl p-12 mb-6 text-center">
+                    <div class="text-6xl mb-4">🎵</div>
+                    <button id="play-interval" class="bg-purple-600 text-white px-8 py-3 rounded-lg hover:bg-purple-700 transition font-semibold">
+                        Play Interval
+                    </button>
+                    <p id="interval-feedback" class="mt-4 text-lg font-semibold"></p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3" id="interval-options">
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition font-semibold" data-answer="major-3rd">
+                        Major 3rd
+                    </button>
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition font-semibold" data-answer="perfect-5th">
+                        Perfect 5th
+                    </button>
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition font-semibold" data-answer="minor-7th">
+                        Minor 7th
+                    </button>
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition font-semibold" data-answer="perfect-4th">
+                        Perfect 4th
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chord Identification -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Chord Identification</h3>
+                <p class="text-gray-600 mb-6">Identify the chord quality</p>
+                
+                <div class="bg-gray-100 rounded-xl p-12 mb-6 text-center">
+                    <div class="text-6xl mb-4">🎹</div>
+                    <button id="play-chord" class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition font-semibold">
+                        Play Chord
+                    </button>
+                    <p id="chord-feedback" class="mt-4 text-lg font-semibold"></p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3" id="chord-options">
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-blue-600 hover:bg-blue-50 transition font-semibold" data-answer="major">
+                        Major Triad
+                    </button>
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-blue-600 hover:bg-blue-50 transition font-semibold" data-answer="minor">
+                        Minor Triad
+                    </button>
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-blue-600 hover:bg-blue-50 transition font-semibold" data-answer="dominant7">
+                        Dominant 7th
+                    </button>
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-blue-600 hover:bg-blue-50 transition font-semibold" data-answer="diminished">
+                        Diminished
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scale Building -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Scale Building</h3>
+                <p class="text-gray-600 mb-6">Build a C Major scale</p>
+                
+                <div class="bg-gray-100 rounded-xl p-8 mb-6">
+                    <div class="flex justify-center gap-2 mb-4">
+                        <div class="w-16 h-24 bg-white border-2 border-purple-600 rounded flex items-center justify-center font-bold text-xl">C</div>
+                        <div class="w-16 h-24 bg-white border-2 border-gray-300 rounded flex items-center justify-center text-2xl text-gray-400">?</div>
+                        <div class="w-16 h-24 bg-white border-2 border-gray-300 rounded flex items-center justify-center text-2xl text-gray-400">?</div>
+                        <div class="w-16 h-24 bg-white border-2 border-gray-300 rounded flex items-center justify-center text-2xl text-gray-400">?</div>
+                        <div class="w-16 h-24 bg-white border-2 border-gray-300 rounded flex items-center justify-center text-2xl text-gray-400">?</div>
+                        <div class="w-16 h-24 bg-white border-2 border-gray-300 rounded flex items-center justify-center text-2xl text-gray-400">?</div>
+                        <div class="w-16 h-24 bg-white border-2 border-gray-300 rounded flex items-center justify-center text-2xl text-gray-400">?</div>
+                        <div class="w-16 h-24 bg-white border-2 border-gray-300 rounded flex items-center justify-center text-2xl text-gray-400">?</div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-6 gap-2">
+                    <button class="p-3 bg-white border-2 border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition font-semibold">D</button>
+                    <button class="p-3 bg-white border-2 border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition font-semibold">E</button>
+                    <button class="p-3 bg-white border-2 border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition font-semibold">F</button>
+                    <button class="p-3 bg-white border-2 border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition font-semibold">G</button>
+                    <button class="p-3 bg-white border-2 border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition font-semibold">A</button>
+                    <button class="p-3 bg-white border-2 border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition font-semibold">B</button>
+                </div>
+            </div>
+
+            <!-- Rhythm Reading -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Rhythm Reading</h3>
+                <p class="text-gray-600 mb-6">How many beats is this rhythm?</p>
+                
+                <div class="bg-gray-100 rounded-xl p-8 mb-6 text-center">
+                    <div class="text-5xl mb-4">♩ ♪♪ ♩ 𝅗𝅥</div>
+                    <p class="text-gray-600 text-sm">4/4 time signature</p>
+                    <p id="rhythm-feedback" class="mt-4 text-lg font-semibold"></p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3" id="rhythm-options">
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-green-600 hover:bg-green-50 transition font-semibold text-2xl" data-answer="3">
+                        3 beats
+                    </button>
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-green-600 hover:bg-green-50 transition font-semibold text-2xl" data-answer="4">
+                        4 beats
+                    </button>
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-green-600 hover:bg-green-50 transition font-semibold text-2xl" data-answer="5">
+                        5 beats
+                    </button>
+                    <button class="exercise-option p-4 border-2 border-gray-300 rounded-lg hover:border-green-600 hover:bg-green-50 transition font-semibold text-2xl" data-answer="6">
+                        6 beats
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 mt-24">
+        <div class="max-w-[1600px] mx-auto px-12">
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-gray-400 text-center">&copy; 2026 Opus Learning. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interval Recognition Exercise
+        const intervals = ['major-3rd', 'perfect-5th', 'minor-7th', 'perfect-4th'];
+        let currentInterval = intervals[Math.floor(Math.random() * intervals.length)];
+
+        document.getElementById('play-interval').addEventListener('click', () => {
+            document.getElementById('interval-feedback').textContent = '🎵 Playing interval...';
+            setTimeout(() => {
+                document.getElementById('interval-feedback').textContent = 'Listen carefully and select your answer below';
+            }, 1000);
+        });
+
+        document.getElementById('interval-options').addEventListener('click', (e) => {
+            if (e.target.classList.contains('exercise-option')) {
+                const answer = e.target.dataset.answer;
+                const feedback = document.getElementById('interval-feedback');
+                
+                document.querySelectorAll('#interval-options .exercise-option').forEach(btn => {
+                    btn.classList.remove('correct', 'incorrect');
+                });
+
+                if (answer === currentInterval) {
+                    e.target.classList.add('correct');
+                    feedback.textContent = '✓ Correct! Well done!';
+                    feedback.className = 'mt-4 text-lg font-semibold text-green-600';
+                    setTimeout(() => {
+                        currentInterval = intervals[Math.floor(Math.random() * intervals.length)];
+                        feedback.textContent = '';
+                        document.querySelectorAll('#interval-options .exercise-option').forEach(btn => {
+                            btn.classList.remove('correct');
+                        });
+                    }, 2000);
+                } else {
+                    e.target.classList.add('incorrect');
+                    feedback.textContent = '✗ Try again!';
+                    feedback.className = 'mt-4 text-lg font-semibold text-red-600';
+                }
+            }
+        });
+
+        // Chord Identification Exercise
+        const chords = ['major', 'minor', 'dominant7', 'diminished'];
+        let currentChord = chords[Math.floor(Math.random() * chords.length)];
+
+        document.getElementById('play-chord').addEventListener('click', () => {
+            document.getElementById('chord-feedback').textContent = '🎹 Playing chord...';
+            setTimeout(() => {
+                document.getElementById('chord-feedback').textContent = 'Listen and identify the chord quality';
+            }, 1000);
+        });
+
+        document.getElementById('chord-options').addEventListener('click', (e) => {
+            if (e.target.classList.contains('exercise-option')) {
+                const answer = e.target.dataset.answer;
+                const feedback = document.getElementById('chord-feedback');
+                
+                document.querySelectorAll('#chord-options .exercise-option').forEach(btn => {
+                    btn.classList.remove('correct', 'incorrect');
+                });
+
+                if (answer === currentChord) {
+                    e.target.classList.add('correct');
+                    feedback.textContent = '✓ Excellent!';
+                    feedback.className = 'mt-4 text-lg font-semibold text-green-600';
+                    setTimeout(() => {
+                        currentChord = chords[Math.floor(Math.random() * chords.length)];
+                        feedback.textContent = '';
+                        document.querySelectorAll('#chord-options .exercise-option').forEach(btn => {
+                            btn.classList.remove('correct');
+                        });
+                    }, 2000);
+                } else {
+                    e.target.classList.add('incorrect');
+                    feedback.textContent = '✗ Not quite, try again!';
+                    feedback.className = 'mt-4 text-lg font-semibold text-red-600';
+                }
+            }
+        });
+
+        // Rhythm Exercise
+        const correctRhythm = '4';
+        
+        document.getElementById('rhythm-options').addEventListener('click', (e) => {
+            if (e.target.classList.contains('exercise-option')) {
+                const answer = e.target.dataset.answer;
+                const feedback = document.getElementById('rhythm-feedback');
+                
+                document.querySelectorAll('#rhythm-options .exercise-option').forEach(btn => {
+                    btn.classList.remove('correct', 'incorrect');
+                });
+
+                if (answer === correctRhythm) {
+                    e.target.classList.add('correct');
+                    feedback.textContent = '✓ Perfect! That rhythm is 4 beats.';
+                    feedback.className = 'mt-4 text-lg font-semibold text-green-600';
+                } else {
+                    e.target.classList.add('incorrect');
+                    feedback.textContent = '✗ Count again carefully!';
+                    feedback.className = 'mt-4 text-lg font-semibold text-red-600';
+                }
+            }
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Opus Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-[1600px] mx-auto px-12">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.location.href='index.html'">
+                    <svg class="w-10 h-10 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                    <span class="text-2xl font-bold text-gray-800">Opus Learning</span>
+                </div>
+                <div class="flex items-center space-x-10">
+                    <a href="courses.html" class="text-gray-700 hover:text-purple-600 transition font-medium text-lg">Courses</a>
+                    <a href="practice.html" class="text-gray-700 hover:text-purple-600 transition font-medium text-lg">Practice</a>
+                    <a href="dashboard.html" class="text-purple-600 hover:text-purple-700 transition font-medium text-lg">Dashboard</a>
+                    <a href="index.html#about" class="text-gray-700 hover:text-purple-600 transition font-medium text-lg">About</a>
+                    <div class="flex items-center space-x-4 ml-8">
+                        <button class="text-purple-600 font-semibold hover:text-purple-700 transition text-lg">Sign In</button>
+                        <button class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition font-semibold text-lg shadow-lg">Get Started Free</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <section class="max-w-[1600px] mx-auto px-12 py-12 fade-in">
+        <h1 class="text-5xl font-bold text-gray-900 mb-4">Your Progress</h1>
+        <p class="text-xl text-gray-600 mb-12">Track your learning journey</p>
+        
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-3 gap-8 mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                <div id="total-completed" class="text-6xl font-bold text-purple-600 mb-2">0</div>
+                <div class="text-gray-600 text-lg">Lessons Completed</div>
+                <div id="total-lessons" class="text-sm text-gray-500 mt-1">Out of 0 total</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                <div class="text-6xl font-bold text-blue-600 mb-2">8</div>
+                <div class="text-gray-600 text-lg">Day Streak</div>
+                <div class="text-sm text-gray-500 mt-1">Keep it up! 🔥</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                <div class="text-6xl font-bold text-green-600 mb-2">156</div>
+                <div class="text-gray-600 text-lg">Exercises Completed</div>
+                <div class="text-sm text-gray-500 mt-1">85% accuracy rate</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8">
+            <!-- Course Progress -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Course Progress</h2>
+                <div id="course-progress-list" class="space-y-6">
+                    <!-- Course progress will be populated here -->
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Recent Activity</h2>
+                <div class="space-y-4" id="recent-activity">
+                    <!-- Activity will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue Learning Section -->
+        <div class="mt-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Continue Learning</h2>
+            <div class="grid grid-cols-3 gap-8" id="continue-learning">
+                <!-- Recommended courses will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 mt-24">
+        <div class="max-w-[1600px] mx-auto px-12">
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-gray-400 text-center">&copy; 2026 Opus Learning. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="curriculum.js"></script>
+    <script>
+        // Calculate total stats
+        const userProgress = getUserProgress();
+        let totalCompleted = 0;
+        let totalLessons = 0;
+
+        Object.values(curriculum).forEach(course => {
+            totalLessons += course.lessons.length;
+        });
+
+        Object.values(userProgress).forEach(courseProgress => {
+            totalCompleted += Object.values(courseProgress).filter(Boolean).length;
+        });
+
+        document.getElementById('total-completed').textContent = totalCompleted;
+        document.getElementById('total-lessons').textContent = `Out of ${totalLessons} total`;
+
+        // Display course progress
+        const courseProgressList = document.getElementById('course-progress-list');
+        const colorClasses = {
+            'purple': 'bg-purple-600',
+            'blue': 'bg-blue-600',
+            'green': 'bg-green-600',
+            'yellow': 'bg-yellow-600',
+            'pink': 'bg-pink-600',
+            'indigo': 'bg-indigo-600'
+        };
+
+        Object.entries(curriculum).forEach(([courseId, course]) => {
+            const progress = userProgress[courseId] || {};
+            const completed = Object.values(progress).filter(Boolean).length;
+            const total = course.lessons.length;
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+            
+            const progressItem = document.createElement('div');
+            progressItem.innerHTML = `
+                <div class="flex justify-between mb-2">
+                    <span class="font-semibold text-gray-900">${course.title}</span>
+                    <span class="${colorClasses[course.color].replace('bg', 'text')} font-bold">${percentage}%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                    <div class="${colorClasses[course.color]} h-3 rounded-full transition-all" style="width: ${percentage}%"></div>
+                </div>
+                <div class="flex justify-between text-sm text-gray-500">
+                    <span>${completed} of ${total} lessons completed</span>
+                    <button onclick="window.location.href='lesson.html?course=${courseId}&lesson=1'" class="text-purple-600 hover:text-purple-700 font-semibold">
+                        Continue →
+                    </button>
+                </div>
+            `;
+            courseProgressList.appendChild(progressItem);
+        });
+
+        // Display recent activity
+        const activities = [
+            { icon: '✓', color: 'purple', title: 'Completed "Note Values and Rests"', time: '2 hours ago' },
+            { icon: '⭐', color: 'blue', title: 'Earned "Rhythm Master" badge', time: 'Yesterday' },
+            { icon: '✓', color: 'green', title: 'Scored 95% on interval quiz', time: '2 days ago' },
+            { icon: '🎵', color: 'yellow', title: 'Started "Chords" course', time: '3 days ago' }
+        ];
+
+        const recentActivity = document.getElementById('recent-activity');
+        activities.forEach(activity => {
+            const activityItem = document.createElement('div');
+            activityItem.className = `flex items-start gap-4 p-4 bg-${activity.color}-50 rounded-lg`;
+            activityItem.innerHTML = `
+                <div class="w-12 h-12 bg-${activity.color}-600 rounded-full flex items-center justify-center flex-shrink-0 text-white text-xl">
+                    ${activity.icon}
+                </div>
+                <div>
+                    <p class="font-semibold text-gray-900">${activity.title}</p>
+                    <p class="text-sm text-gray-600">${activity.time}</p>
+                </div>
+            `;
+            recentActivity.appendChild(activityItem);
+        });
+
+        // Display continue learning recommendations
+        const continueLearning = document.getElementById('continue-learning');
+        const recommendations = Object.entries(curriculum).slice(0, 3);
+
+        recommendations.forEach(([courseId, course]) => {
+            const progress = userProgress[courseId] || {};
+            const completed = Object.values(progress).filter(Boolean).length;
+            const nextLesson = completed + 1;
+            
+            if (nextLesson <= course.lessons.length) {
+                const recCard = document.createElement('div');
+                recCard.className = 'bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer';
+                recCard.onclick = () => window.location.href = `lesson.html?course=${courseId}&lesson=${nextLesson}`;
+                recCard.innerHTML = `
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">${course.title}</h3>
+                    <p class="text-gray-600 mb-4">Lesson ${nextLesson}: ${course.lessons[nextLesson - 1]?.title}</p>
+                    <button class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition font-semibold w-full">
+                        Continue Learning →
+                    </button>
+                `;
+                continueLearning.appendChild(recCard);
+            }
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>
